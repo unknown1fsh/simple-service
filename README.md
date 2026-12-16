@@ -2,8 +2,8 @@
 
 <div align="center">
 
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.2-brightgreen?style=for-the-badge)
-![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-brightgreen?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=for-the-badge)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue?style=for-the-badge)
 ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.1-green?style=for-the-badge)
@@ -64,7 +64,7 @@
 
 ### Gereksinimler
 
-- ☕ **Java 17** veya üzeri
+- ☕ **Java 25 LTS**
 - 🗄️ **MySQL 8.0+** veya **PostgreSQL 12+**
 - 🔧 **Maven 3.9+**
 - 💻 **IDE** (IntelliJ IDEA, Eclipse, VS Code)
@@ -180,7 +180,7 @@ Bu proje **Layered Architecture (Katmanlı Mimari)** prensibine göre yapıland�
 
 #### 1. Java Kurulumu
 
-Java 17 veya üzeri versiyonunun kurulu olduğundan emin olun:
+Java 25 LTS sürümünün kurulu olduğundan emin olun:
 
 ```bash
 java -version
@@ -321,13 +321,13 @@ curl -X DELETE http://localhost:8080/users/1
 
 | Teknoloji | Versiyon | Amaç |
 |-----------|----------|------|
-| **Java** | 17 | Programlama dili |
-| **Spring Boot** | 3.3.2 | Framework |
+| **Java** | 25 LTS | Programlama dili |
+| **Spring Boot** | 3.5.16 | Framework |
 | **Spring Data JPA** | - | Veritabanı erişimi |
 | **Thymeleaf** | - | Template engine |
 | **MySQL** | 8.0+ | Veritabanı |
 | **PostgreSQL** | 12+ | Veritabanı |
-| **Lombok** | 1.18.36 | Kod sadeleştirme |
+| **Lombok** | 1.18.48 | Kod sadeleştirme |
 | **Maven** | 3.9+ | Build tool |
 
 ---
@@ -528,7 +528,7 @@ Sorularınız, önerileriniz veya hata bildirimleri için:
 
 ### Requirements
 
-- ☕ **Java 17** or higher
+- ☕ **Java 25 LTS**
 - 🗄️ **MySQL 8.0+** or **PostgreSQL 12+**
 - 🔧 **Maven 3.9+**
 - 💻 **IDE** (IntelliJ IDEA, Eclipse, VS Code)
@@ -644,7 +644,7 @@ This project is structured according to the **Layered Architecture** principle:
 
 #### 1. Java Installation
 
-Ensure Java 17 or higher is installed:
+Ensure Java 25 LTS is installed:
 
 ```bash
 java -version
@@ -785,13 +785,13 @@ curl -X DELETE http://localhost:8080/users/1
 
 | Technology | Version | Purpose |
 |-----------|---------|---------|
-| **Java** | 17 | Programming language |
-| **Spring Boot** | 3.3.2 | Framework |
+| **Java** | 25 LTS | Programming language |
+| **Spring Boot** | 3.5.16 | Framework |
 | **Spring Data JPA** | - | Database access |
 | **Thymeleaf** | - | Template engine |
 | **MySQL** | 8.0+ | Database |
 | **PostgreSQL** | 12+ | Database |
-| **Lombok** | 1.18.36 | Code simplification |
+| **Lombok** | 1.18.48 | Code simplification |
 | **Maven** | 3.9+ | Build tool |
 
 ---
