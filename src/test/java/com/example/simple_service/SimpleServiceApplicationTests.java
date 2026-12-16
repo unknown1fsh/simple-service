@@ -23,14 +23,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  * - Test metodları void döner ve parametre almaz
  * - Assertion'lar ile test sonuçları kontrol edilir
  */
-@SpringBootTest(properties = {
-		"spring.datasource.url=jdbc:h2:mem:simple_service_test;DB_CLOSE_DELAY=-1",
-		"spring.datasource.driver-class-name=org.h2.Driver",
-		"spring.datasource.username=sa",
-		"spring.datasource.password=",
-		"spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect",
-		"spring.jpa.hibernate.ddl-auto=create-drop"
-})
+@SpringBootTest
 class SimpleServiceApplicationTests {
 
 	/**
