@@ -1,5 +1,23 @@
 # 🚀 Simple Service - Java Layered Architecture Eğitim Projesi
 
+> **Tak çalıştır / Zero configuration:** Varsayılan `h2` profili gömülü ve bellek içi H2 veritabanını kullanır. MySQL veya PostgreSQL kurulumu gerekmez.
+
+## Hızlı Çalıştırma / Quick Run
+
+```bash
+git clone https://github.com/unknown1fsh/simple-service.git
+cd simple-service
+./mvnw spring-boot:run
+```
+
+Windows PowerShell veya Command Prompt:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Uygulama `http://localhost:8080` adresinde açılır. H2 verileri uygulama kapandığında temizlenir. MySQL ve PostgreSQL profilleri isteğe bağlıdır.
+
 <div align="center">
 
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.2-brightgreen?style=for-the-badge)
@@ -65,7 +83,7 @@
 ### Gereksinimler
 
 - ☕ **Java 17** veya üzeri
-- 🗄️ **MySQL 8.0+** veya **PostgreSQL 12+**
+- 🗄️ **H2 dahili gelir**; MySQL 8.0+ veya PostgreSQL 12+ isteğe bağlıdır
 - 🔧 **Maven 3.9+**
 - 💻 **IDE** (IntelliJ IDEA, Eclipse, VS Code)
 
@@ -76,7 +94,7 @@ git clone <repository-url>
 cd simple-service
 ```
 
-### 2️⃣ Veritabanını Hazırlayın
+### 2️⃣ İsteğe Bağlı: Harici Veritabanını Hazırlayın
 
 #### MySQL
 
@@ -201,7 +219,7 @@ mvn -version
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/simple_service
 spring.datasource.username=root
-spring.datasource.password=12345
+spring.datasource.password=${MYSQL_PASSWORD}
 ```
 
 **PostgreSQL için** (`application-postgresql.properties`):
@@ -209,12 +227,12 @@ spring.datasource.password=12345
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/simple_service_db
 spring.datasource.username=postgres
-spring.datasource.password=your_password
+spring.datasource.password=${POSTGRES_PASSWORD}
 ```
 
 #### 4. Spring Profile Seçimi
 
-Varsayılan olarak MySQL aktif. PostgreSQL kullanmak için:
+Varsayılan olarak H2 aktiftir. PostgreSQL kullanmak için:
 
 **Yöntem 1:** `application.properties` dosyasında:
 ```properties
@@ -529,7 +547,7 @@ Sorularınız, önerileriniz veya hata bildirimleri için:
 ### Requirements
 
 - ☕ **Java 17** or higher
-- 🗄️ **MySQL 8.0+** or **PostgreSQL 12+**
+- 🗄️ **H2 is embedded**; MySQL 8.0+ or PostgreSQL 12+ is optional
 - 🔧 **Maven 3.9+**
 - 💻 **IDE** (IntelliJ IDEA, Eclipse, VS Code)
 
@@ -540,7 +558,7 @@ git clone <repository-url>
 cd simple-service
 ```
 
-### 2️⃣ Prepare the Database
+### 2️⃣ Optional: Prepare an External Database
 
 #### MySQL
 
@@ -665,7 +683,7 @@ mvn -version
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/simple_service
 spring.datasource.username=root
-spring.datasource.password=12345
+spring.datasource.password=${MYSQL_PASSWORD}
 ```
 
 **For PostgreSQL** (`application-postgresql.properties`):
@@ -673,12 +691,12 @@ spring.datasource.password=12345
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/simple_service_db
 spring.datasource.username=postgres
-spring.datasource.password=your_password
+spring.datasource.password=${POSTGRES_PASSWORD}
 ```
 
 #### 4. Spring Profile Selection
 
-MySQL is active by default. To use PostgreSQL:
+H2 is active by default. To use PostgreSQL:
 
 **Method 1:** In `application.properties` file:
 ```properties

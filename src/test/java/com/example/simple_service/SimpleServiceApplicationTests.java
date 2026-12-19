@@ -1,7 +1,13 @@
 package com.example.simple_service;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.env.Environment;
+
+import javax.sql.DataSource;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Simple Service Application Tests
@@ -26,6 +32,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 class SimpleServiceApplicationTests {
 
+	@Autowired
+	private Environment environment;
+
+	@Autowired
+	private DataSource dataSource;
+
 	/**
 	 * Context Loads Test
 	 * 
@@ -49,11 +61,12 @@ class SimpleServiceApplicationTests {
 	 * eklenebilir.
 	 */
 	@Test
-	void contextLoads() {
-		// Bu test metodunun boş olması normaldir.
-		// @SpringBootTest anotasyonu sayesinde Spring context yüklenir.
-		// Eğer context yüklenemezse test başarısız olur.
-		// Bu, uygulamanın temel yapılandırmasının doğru olduğunu gösterir.
+	void usesEmbeddedH2ByDefault() throws Exception {
+		assertThat(environment.getActiveProfiles()).containsExactly("h2");
+
+		try (var connection = dataSource.getConnection()) {
+			assertThat(connection.getMetaData().getDatabaseProductName()).isEqualTo("H2");
+		}
 	}
 
 }
