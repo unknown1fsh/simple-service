@@ -1,5 +1,6 @@
 package com.example.simple_service;
 
+import com.example.simple_service.config.database.DatabaseBootstrapListener;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -59,7 +60,9 @@ public class SimpleServiceApplication {
 		// - Ana sınıfı ve argümanları alır
 		// - Spring Boot uygulamasını başlatır
 		// - Application Context'i oluşturur ve yönetir
-		SpringApplication.run(SimpleServiceApplication.class, args);
+		SpringApplication application = new SpringApplication(SimpleServiceApplication.class);
+		application.addListeners(new DatabaseBootstrapListener());
+		application.run(args);
 	}
 
 }

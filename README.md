@@ -234,6 +234,8 @@ spring.datasource.password=${POSTGRES_PASSWORD}
 
 Varsayılan olarak H2 aktiftir. PostgreSQL kullanmak için:
 
+MySQL veya PostgreSQL profili seçildiğinde hedef veritabanı yoksa uygulama başlangıçta otomatik oluşturur. Yapılandırılan veritabanı kullanıcısının `CREATE DATABASE` yetkisi olmalıdır.
+
 **Yöntem 1:** `application.properties` dosyasında:
 ```properties
 spring.profiles.active=postgresql
@@ -697,6 +699,8 @@ spring.datasource.password=${POSTGRES_PASSWORD}
 #### 4. Spring Profile Selection
 
 H2 is active by default. To use PostgreSQL:
+
+When the MySQL or PostgreSQL profile is selected, the application creates the target database during startup if it does not exist. The configured database user must have `CREATE DATABASE` permission.
 
 **Method 1:** In `application.properties` file:
 ```properties
