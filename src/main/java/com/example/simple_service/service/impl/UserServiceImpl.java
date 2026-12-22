@@ -1,12 +1,14 @@
 package com.example.simple_service.service.impl;
 
 import com.example.simple_service.entity.User;
+import com.example.simple_service.exception.EmailAlreadyInUseException;
 import com.example.simple_service.repository.UserRepository;
 import com.example.simple_service.service.UserService;
 import com.example.simple_service.service.base.BaseServiceImpl;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -121,14 +123,21 @@ public class UserServiceImpl extends BaseServiceImpl<User, Long, UserRepository>
      * @throws IllegalArgumentException Validasyon hatası veya duplicate email durumunda
      */
     @Override
+    @Transactional
     public User save(User user) {
         // User'a özel validasyon
         validateUser(user);
+
+        // Yeni kayıtta ID dışarıdan verilemez; aksi halde save() mevcut bir
+        // kaydın üzerine yazar (merge). ID'yi veritabanı üretir.
+        if (user.getId() != null) {
+            throw new IllegalArgumentException("Yeni kullanıcı kaydında ID belirtilemez!");
+        }
         
         // Email duplicate kontrolü - aynı email ile kayıt olmamalı
         Optional<User> existingUser = repository.findByEmail(user.getEmail().trim());
         if (existingUser.isPresent()) {
-            throw new IllegalArgumentException("Bu email adresi zaten kullanılıyor: " + user.getEmail());
+            throw new EmailAlreadyInUseException("Bu email adresi zaten kullanılıyor: " + user.getEmail().trim());
         }
         
         // String alanları trim et (başında/sonunda boşluk varsa temizle)
@@ -153,6 +162,7 @@ public class UserServiceImpl extends BaseServiceImpl<User, Long, UserRepository>
      * @throws IllegalArgumentException Validasyon hatası veya duplicate email durumunda
      */
     @Override
+    @Transactional
     public User update(Long id, User user) {
         // BaseServiceImpl'deki validasyon (id ve entity null kontrolü)
         // validateBeforeUpdate() metodu otomatik çağrılır
@@ -171,7 +181,7 @@ public class UserServiceImpl extends BaseServiceImpl<User, Long, UserRepository>
         if (!newEmail.equals(existingUser.getEmail())) {
             Optional<User> emailUser = repository.findByEmail(newEmail);
             if (emailUser.isPresent() && !emailUser.get().getId().equals(id)) {
-                throw new IllegalArgumentException("Bu email adresi başka bir kullanıcı tarafından kullanılıyor: " + newEmail);
+                throw new EmailAlreadyInUseException("Bu email adresi başka bir kullanıcı tarafından kullanılıyor: " + newEmail);
             }
         }
         
@@ -179,7 +189,8 @@ public class UserServiceImpl extends BaseServiceImpl<User, Long, UserRepository>
         existingUser.setName(user.getName().trim());
         existingUser.setEmail(newEmail);
         
-        // BaseServiceImpl'deki save() metodunu kullanarak güncelle
+        // Not: existingUser transaction içinde "managed" durumdadır; save() çağrısı
+        // açıklık için bırakılmıştır. Değişiklikler commit sırasında UPDATE olarak yazılır.
         return repository.save(existingUser);
     }
 
@@ -192,8 +203,13 @@ public class UserServiceImpl extends BaseServiceImpl<User, Long, UserRepository>
      * @return Optional<User> - Kullanıcı bulunursa içinde, bulunamazsa boş
      */
     @Override
+    @Transactional(readOnly = true)
     public Optional<User> getUserByEmail(String email) {
-        return repository.findByEmail(email);
+        if (email == null || email.isBlank()) {
+            return Optional.empty();
+        }
+        // Kayıt sırasında email trim edildiği için arama da trim edilmiş değerle yapılır
+        return repository.findByEmail(email.trim());
     }
     
     /**
@@ -203,6 +219,7 @@ public class UserServiceImpl extends BaseServiceImpl<User, Long, UserRepository>
      * @return Page<User> - Sayfalanmış kullanıcı listesi
      */
     @Override
+    @Transactional(readOnly = true)
     public Page<User> findAll(Pageable pageable) {
         if (pageable == null) {
             throw new IllegalArgumentException("Pageable boş olamaz!");
@@ -218,6 +235,7 @@ public class UserServiceImpl extends BaseServiceImpl<User, Long, UserRepository>
      * @return Page<User> - Sayfalanmış kullanıcı listesi
      */
     @Override
+    @Transactional(readOnly = true)
     public Page<User> findByNameContainingIgnoreCase(String name, Pageable pageable) {
         return repository.findByNameContainingIgnoreCase(name, pageable);
     }

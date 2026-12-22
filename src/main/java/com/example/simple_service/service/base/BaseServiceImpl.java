@@ -79,10 +79,8 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>,
     @Transactional // Transaction içinde çalışır, hata durumunda rollback
     public T save(T entity) {
         // Alt sınıflar validate metodunu override ederek özel validasyon ekleyebilir
+        // (null kontrolü validateBeforeSave() içinde yapılır)
         validateBeforeSave(entity);
-        if (entity == null) {
-            throw new IllegalArgumentException("Entity boş olamaz!");
-        }
         return repository.save(entity);
     }
 

@@ -1,77 +1,652 @@
 <!DOCTYPE html>
 <html lang="tr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout}">
 <div th:fragment="content">
-    <!-- Hero Section -->
-    <div class="text-center mb-12">
-        <h1 class="text-5xl font-bold mb-4 float-animation">🌟 Simple Service'e Hoş Geldiniz!</h1>
-        <p class="text-xl text-gray-200 mb-8">Kullanıcı yönetimi için basit, hızlı ve güvenilir bir çözüm</p>
-        <div class="flex gap-4 justify-center">
-            <a href="/users/view" class="px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg font-semibold transition-colors shadow-lg">
-                Kullanıcıları Görüntüle
-            </a>
-            <a href="/users/form" class="px-6 py-3 bg-white/20 hover:bg-white/30 rounded-lg font-semibold transition-colors backdrop-blur-sm">
-                Yeni Kullanıcı Ekle
-            </a>
-        </div>
-    </div>
+    <!-- Hero Bölümü -->
+    <section class="relative overflow-hidden rounded-2xl surface-card bg-tech-grid p-8 sm:p-12 mb-10">
+        <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-300 text-xs font-medium mb-6">
+                <svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 12l10 5 10-5"/>
+                    <path d="M2 17l10 5 10-5"/>
+                </svg>
+                <span>Katmanlı Mimari Eğitim Alanı · Spring Boot 3.5</span>
+            </div>
 
-    <!-- Features Grid -->
-    <div class="grid md:grid-cols-3 gap-6 mb-12">
-        <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
-            <div class="text-4xl mb-4">🚀</div>
-            <h3 class="text-xl font-semibold mb-2">Hızlı ve Basit</h3>
-            <p class="text-gray-300">Spring Boot 3 ile güçlendirilmiş, minimal kod ile maksimum performans</p>
-        </div>
-        <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
-            <div class="text-4xl mb-4">💎</div>
-            <h3 class="text-xl font-semibold mb-2">Modern UI</h3>
-            <p class="text-gray-300">Thymeleaf ve Tailwind CSS ile tasarlanmış şık ve responsive arayüz</p>
-        </div>
-        <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
-            <div class="text-4xl mb-4">🔒</div>
-            <h3 class="text-xl font-semibold mb-2">Güvenli</h3>
-            <p class="text-gray-300">MySQL veritabanı ile güvenli veri saklama ve yönetim</p>
-        </div>
-    </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-50 leading-tight mb-5">
+                Spring Boot Katmanlı Mimariyi
+                <span class="text-gradient-accent">Canlı Olarak Keşfedin</span>
+            </h1>
 
-    <!-- Stats Section -->
-    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-xl border border-white/20">
-        <h2 class="text-2xl font-semibold mb-6 text-center">📊 Proje İstatistikleri</h2>
-        <div class="grid md:grid-cols-4 gap-6 text-center">
-            <div>
-                <div class="text-3xl font-bold text-purple-300" th:text="${totalUsers != null ? totalUsers : '0'}">0</div>
-                <div class="text-gray-300 mt-2">Toplam Kullanıcı</div>
-            </div>
-            <div>
-                <div class="text-3xl font-bold text-blue-300">Spring Boot 3</div>
-                <div class="text-gray-300 mt-2">Framework</div>
-            </div>
-            <div>
-                <div class="text-3xl font-bold text-green-300">MySQL</div>
-                <div class="text-gray-300 mt-2">Veritabanı</div>
-            </div>
-            <div>
-                <div class="text-3xl font-bold text-yellow-300">Thymeleaf</div>
-                <div class="text-gray-300 mt-2">Template Engine</div>
-            </div>
-        </div>
-    </div>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+                Bu proje, çalışan bir kullanıcı yönetimi uygulamasını gerçek zamanlı bir öğrenme ortamıyla birleştirir.
+                Her sayfada yaptığınız işlemlerin <code class="code-chip">Controller</code>,
+                <code class="code-chip">Service</code> ve <code class="code-chip">Repository</code>
+                katmanlarından veritabanına nasıl aktığını adım adım inceleyebilirsiniz.
+            </p>
 
-    <!-- Quick Actions -->
-    <div class="mt-12 bg-gradient-secondary rounded-2xl p-8 shadow-2xl">
-        <h2 class="text-3xl font-bold mb-6 text-center">⚡ Hızlı İşlemler</h2>
-        <div class="grid md:grid-cols-2 gap-6">
-            <a href="/users/form" class="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-xl p-6 transition-all hover:scale-105">
-                <div class="text-2xl mb-2">➕</div>
-                <h3 class="text-xl font-semibold mb-2">Yeni Kullanıcı Ekle</h3>
-                <p class="text-gray-200">Hemen yeni bir kullanıcı kaydı oluşturun</p>
-            </a>
-            <a href="/users/view" class="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-xl p-6 transition-all hover:scale-105">
-                <div class="text-2xl mb-2">👥</div>
-                <h3 class="text-xl font-semibold mb-2">Tüm Kullanıcıları Görüntüle</h3>
-                <p class="text-gray-200">Kayıtlı tüm kullanıcıları listeleyin ve yönetin</p>
-            </a>
+            <div class="flex flex-wrap items-center gap-3">
+                <a th:href="@{/users/view}" href="/users/view"
+                   class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-glow-indigo transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Kullanıcıları Görüntüle</span>
+                </a>
+                <a th:href="@{/users/form}" href="/users/form"
+                   class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-slate-100 font-semibold text-sm transition-colors">
+                    <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 5v14"/>
+                        <path d="M5 12h14"/>
+                    </svg>
+                    <span>Yeni Kullanıcı Ekle</span>
+                </a>
+                <a href="#mimari"
+                   class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 font-medium text-sm transition-colors">
+                    <span>Mimari Akışı İncele</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 5v14"/>
+                        <path d="m19 12-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <!-- İstatistik Kartları -->
+    <section aria-label="Proje özeti" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+        <div class="surface-card rounded-xl p-5">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Toplam Kullanıcı</span>
+                <span class="p-2 rounded-lg bg-indigo-500/15 text-indigo-300">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="text-3xl font-bold text-slate-50 tabular-nums" th:text="${totalUsers != null ? totalUsers : 0}">0</div>
+            <p class="mt-1.5 text-xs text-slate-400 font-mono">userService.count()</p>
+        </div>
+
+        <div class="surface-card rounded-xl p-5">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Çatı Teknolojisi</span>
+                <span class="p-2 rounded-lg bg-emerald-500/15 text-emerald-300">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="text-xl font-bold text-slate-50">Spring Boot 3.5</div>
+            <p class="mt-2 text-xs text-slate-400">Java 17 · Spring MVC &amp; Data JPA</p>
+        </div>
+
+        <div class="surface-card rounded-xl p-5">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Veritabanı Desteği</span>
+                <span class="p-2 rounded-lg bg-cyan-500/15 text-cyan-300">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="text-xl font-bold text-slate-50">H2 · MySQL · PostgreSQL</div>
+            <p class="mt-2 text-xs text-slate-400">Profil bazlı otomatik yapılandırma</p>
+        </div>
+
+        <div class="surface-card rounded-xl p-5">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Şablon Motoru</span>
+                <span class="p-2 rounded-lg bg-amber-500/15 text-amber-300">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="text-xl font-bold text-slate-50">Thymeleaf</div>
+            <p class="mt-2 text-xs text-slate-400">Sunucu taraflı HTML + JSON REST API</p>
+        </div>
+    </section>
+
+    <!-- Mimari Akış Bölümü -->
+    <section id="mimari" class="anchor-offset mb-16">
+        <div class="mb-6">
+            <span class="text-xs font-mono uppercase tracking-wider text-cyan-300">Katmanlı Mimari</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mt-1">İstek Yaşam Döngüsü ve Katmanlar</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-3xl">
+                Her katman yalnızca kendi sorumluluğuna odaklanır. Controller doğrudan veritabanına erişmez;
+                tüm iş kuralları Service katmanında toplanır ve Repository üzerinden kalıcı hale getirilir.
+            </p>
+        </div>
+
+        <!-- Yatay Akış Diyagramı -->
+        <div class="surface-card rounded-2xl p-6 mb-6">
+            <div class="grid grid-cols-1 lg:grid-cols-9 gap-3 items-center">
+                <!-- Tarayıcı -->
+                <div class="lg:col-span-1 rounded-xl bg-slate-900/90 border border-slate-700/70 p-3.5 text-center">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-slate-800 text-slate-200 flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8"/>
+                            <path d="M12 17v4"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-100">Tarayıcı</div>
+                    <div class="text-xs text-slate-400 mt-0.5">HTTP İsteği</div>
+                </div>
+
+                <!-- Ok 1 -->
+                <div class="lg:col-span-1 flex justify-center text-indigo-400">
+                    <svg class="w-5 h-5 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </div>
+
+                <!-- Controller -->
+                <div class="lg:col-span-1 rounded-xl bg-indigo-500/10 border border-indigo-400/35 p-3.5 text-center">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 17l6-6-6-6"/>
+                            <path d="M12 19h8"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-semibold text-indigo-200">Controller</div>
+                    <div class="text-xs text-slate-400 mt-0.5 font-mono">HTML / JSON</div>
+                </div>
+
+                <!-- Ok 2 -->
+                <div class="lg:col-span-1 flex justify-center text-indigo-400">
+                    <svg class="w-5 h-5 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </div>
+
+                <!-- Service -->
+                <div class="lg:col-span-1 rounded-xl bg-cyan-500/10 border border-cyan-400/35 p-3.5 text-center">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-semibold text-cyan-200">Service</div>
+                    <div class="text-xs text-slate-400 mt-0.5">İş Kuralları</div>
+                </div>
+
+                <!-- Ok 3 -->
+                <div class="lg:col-span-1 flex justify-center text-indigo-400">
+                    <svg class="w-5 h-5 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </div>
+
+                <!-- Repository -->
+                <div class="lg:col-span-1 rounded-xl bg-emerald-500/10 border border-emerald-400/35 p-3.5 text-center">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-semibold text-emerald-200">Repository</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Spring Data JPA</div>
+                </div>
+
+                <!-- Ok 4 -->
+                <div class="lg:col-span-1 flex justify-center text-indigo-400">
+                    <svg class="w-5 h-5 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </div>
+
+                <!-- Veritabanı -->
+                <div class="lg:col-span-1 rounded-xl bg-amber-500/10 border border-amber-400/35 p-3.5 text-center">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-semibold text-amber-200">Veritabanı</div>
+                    <div class="text-xs text-slate-400 mt-0.5 font-mono">app_user</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Katman Detay Kartları -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <article class="surface-card surface-card-interactive rounded-xl p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-mono font-semibold text-indigo-300">01 · CONTROLLER</span>
+                </div>
+                <h3 class="text-base font-semibold text-slate-50 mb-2">HTTP &amp; Görünüm Girişi</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">
+                    Gelen istek parametrelerini alır, veriyi <code class="code-chip">UserRequest</code> DTO'suna bağlar
+                    ve işi Service katmanına devreder. Web sayfaları HTML, REST uç noktaları JSON döner.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800">
+                    <code class="code-chip">UserViewController</code>
+                    <code class="code-chip">UserController</code>
+                </div>
+            </article>
+
+            <article class="surface-card surface-card-interactive rounded-xl p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-mono font-semibold text-cyan-300">02 · SERVICE</span>
+                </div>
+                <h3 class="text-base font-semibold text-slate-50 mb-2">İş Mantığı &amp; Transaction</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">
+                    Doğrulama kurallarının tek kaynağıdır. Email formatı, uzunluk sınırları, boşluk temizleme ve
+                    benzersizlik kontrolü burada <code class="code-chip">@Transactional</code> altında yürütülür.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800">
+                    <code class="code-chip">UserServiceImpl</code>
+                    <code class="code-chip">BaseServiceImpl</code>
+                </div>
+            </article>
+
+            <article class="surface-card surface-card-interactive rounded-xl p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-mono font-semibold text-emerald-300">03 · REPOSITORY</span>
+                </div>
+                <h3 class="text-base font-semibold text-slate-50 mb-2">Veri Erişim Katmanı</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">
+                    Spring Data JPA'nın <code class="code-chip">JpaRepository</code> altyapısını genişletir.
+                    Metot adlarından otomatik SQL üretir ve sayfalama (<code class="code-chip">Pageable</code>) desteği sağlar.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800">
+                    <code class="code-chip">UserRepository</code>
+                    <code class="code-chip">BaseRepository</code>
+                </div>
+            </article>
+
+            <article class="surface-card surface-card-interactive rounded-xl p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-mono font-semibold text-amber-300">04 · ENTITY</span>
+                </div>
+                <h3 class="text-base font-semibold text-slate-50 mb-2">Alan Modeli &amp; Kısıtlar</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">
+                    <code class="code-chip">app_user</code> tablosunu, <code class="code-chip">uk_app_user_email</code>
+                    tekil kısıtını ve <code class="code-chip">@PrePersist</code> / <code class="code-chip">@PreUpdate</code>
+                    zaman damgalarını yönetir.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800">
+                    <code class="code-chip">User</code>
+                    <code class="code-chip">BaseEntity</code>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Öğrenme Yol Haritası -->
+    <section id="yol-haritasi" class="anchor-offset mb-16">
+        <div class="mb-6">
+            <span class="text-xs font-mono uppercase tracking-wider text-indigo-300">Adım Adım İnceleme</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mt-1">Öğrenme Yol Haritası</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-3xl">
+                Projeyi kaynak koddan okumak için en verimli sıralama: en alttaki veri modelinden başlayıp
+                iş kurallarına, API sözleşmesine, hata yönetimine ve testlere doğru ilerleyin.
+            </p>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <li class="surface-card rounded-xl p-5 flex gap-4">
+                <span class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-sm font-semibold flex items-center justify-center shrink-0">1</span>
+                <div>
+                    <h3 class="font-semibold text-slate-100 text-sm font-mono">BaseEntity &amp; User</h3>
+                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                        <code class="code-chip">@MappedSuperclass</code> ile ortak <code class="code-chip">id</code>,
+                        <code class="code-chip">createdAt</code>, <code class="code-chip">updatedAt</code> alanları ve
+                        Hibernate proxy uyumlu <code class="code-chip">equals/hashCode</code> tasarımı.
+                    </p>
+                </div>
+            </li>
+
+            <li class="surface-card rounded-xl p-5 flex gap-4">
+                <span class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-sm font-semibold flex items-center justify-center shrink-0">2</span>
+                <div>
+                    <h3 class="font-semibold text-slate-100 text-sm font-mono">BaseRepository &amp; UserRepository</h3>
+                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                        <code class="code-chip">@NoRepositoryBean</code> taban arayüzü ve
+                        <code class="code-chip">findByEmail</code>, <code class="code-chip">findByNameContainingIgnoreCase</code>
+                        türetilmiş sorgu metotları.
+                    </p>
+                </div>
+            </li>
+
+            <li class="surface-card rounded-xl p-5 flex gap-4">
+                <span class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-sm font-semibold flex items-center justify-center shrink-0">3</span>
+                <div>
+                    <h3 class="font-semibold text-slate-100 text-sm font-mono">BaseService &amp; BaseServiceImpl</h3>
+                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                        Generic CRUD sözleşmesi, okuma işlemlerinde <code class="code-chip">@Transactional(readOnly = true)</code>
+                        iyileştirmesi ve alt sınıflara açık kanca metotları.
+                    </p>
+                </div>
+            </li>
+
+            <li class="surface-card rounded-xl p-5 flex gap-4">
+                <span class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-sm font-semibold flex items-center justify-center shrink-0">4</span>
+                <div>
+                    <h3 class="font-semibold text-slate-100 text-sm font-mono">UserServiceImpl</h3>
+                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                        <code class="code-chip">save()</code> ve <code class="code-chip">update()</code> override'ları,
+                        regex email doğrulama, <code class="code-chip">EmailAlreadyInUseException</code> ve boşluk temizleme.
+                    </p>
+                </div>
+            </li>
+
+            <li class="surface-card rounded-xl p-5 flex gap-4">
+                <span class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-sm font-semibold flex items-center justify-center shrink-0">5</span>
+                <div>
+                    <h3 class="font-semibold text-slate-100 text-sm font-mono">DTO &amp; Validation</h3>
+                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                        Java <code class="code-chip">record</code> yapısındaki <code class="code-chip">UserRequest</code>
+                        (<code class="code-chip">@NotBlank</code>, <code class="code-chip">@Email</code>, <code class="code-chip">@Size</code>)
+                        ve <code class="code-chip">UserResponse</code> ile güvenli veri taşıma.
+                    </p>
+                </div>
+            </li>
+
+            <li class="surface-card rounded-xl p-5 flex gap-4">
+                <span class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-sm font-semibold flex items-center justify-center shrink-0">6</span>
+                <div>
+                    <h3 class="font-semibold text-slate-100 text-sm font-mono">Hata Yönetimi</h3>
+                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                        REST için <code class="code-chip">ApiExceptionHandler</code> (RFC 7807 <code class="code-chip">ProblemDetail</code>),
+                        Web için <code class="code-chip">ViewExceptionHandler</code> (flash mesaj + <code class="code-chip">error.html</code>).
+                    </p>
+                </div>
+            </li>
+
+            <li class="surface-card rounded-xl p-5 flex gap-4 md:col-span-2 lg:col-span-3">
+                <span class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-mono text-sm font-semibold flex items-center justify-center shrink-0">7</span>
+                <div>
+                    <h3 class="font-semibold text-slate-100 text-sm font-mono">Otomatik Testler (MockMvc + H2 &amp; Mockito)</h3>
+                    <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+                        <code class="code-chip">UserControllerIntegrationTest</code> ve <code class="code-chip">UserViewControllerIntegrationTest</code>
+                        gerçek Spring bağlamı ile gömülü H2 üzerinde uçtan uca akışları doğrular;
+                        <code class="code-chip">UserServiceImplTest</code> Mockito ile iş kurallarını izole test eder;
+                        <code class="code-chip">BaseEntityEqualityTest</code> proxy eşitliğini güvence altına alır.
+                    </p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <!-- REST API Bölümü -->
+    <section id="rest-api" class="anchor-offset mb-16">
+        <div class="mb-6">
+            <span class="text-xs font-mono tracking-wider text-emerald-300">JSON Arayüzü · UserController</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mt-1">REST API Uç Noktaları</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-3xl">
+                Web arayüzüyle aynı <code class="code-chip">UserService</code> katmanını kullanan REST uç noktaları.
+                Tüm hatalar <code class="code-chip">ApiExceptionHandler</code> tarafından standart RFC 7807
+                <code class="code-chip">ProblemDetail</code> JSON biçiminde döndürülür.
+            </p>
+        </div>
+
+        <!-- Endpoint Tablosu -->
+        <div class="surface-card rounded-2xl overflow-hidden mb-6">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-800 text-left">
+                    <thead class="bg-slate-900/90">
+                        <tr>
+                            <th scope="col" class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Metot</th>
+                            <th scope="col" class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Uç Nokta</th>
+                            <th scope="col" class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Açıklama</th>
+                            <th scope="col" class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Durum Kodları</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80 text-sm">
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">POST</span>
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-slate-200">/users</td>
+                            <td class="px-5 py-3.5 text-slate-300">Yeni kullanıcı oluşturur; yanıt başlığında <code class="code-chip">Location</code> döner.</td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs">
+                                <span class="inline-flex px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 mr-1">201</span>
+                                <span class="inline-flex px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 mr-1">400</span>
+                                <span class="inline-flex px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">409</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">GET</span>
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-slate-200">/users</td>
+                            <td class="px-5 py-3.5 text-slate-300">Tüm kullanıcıları <code class="code-chip">UserResponse</code> listesi olarak döner.</td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs">
+                                <span class="inline-flex px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">200</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">GET</span>
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-slate-200">/users/{id}</td>
+                            <td class="px-5 py-3.5 text-slate-300">Kimlik numarasına göre tek kullanıcı getirir.</td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs">
+                                <span class="inline-flex px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 mr-1">200</span>
+                                <span class="inline-flex px-2 py-0.5 rounded bg-slate-700 text-slate-300">404</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30">PUT</span>
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-slate-200">/users/{id}</td>
+                            <td class="px-5 py-3.5 text-slate-300">Mevcut kullanıcının ad ve email bilgisini günceller.</td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs">
+                                <span class="inline-flex px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 mr-1">200</span>
+                                <span class="inline-flex px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 mr-1">400</span>
+                                <span class="inline-flex px-2 py-0.5 rounded bg-slate-700 text-slate-300 mr-1">404</span>
+                                <span class="inline-flex px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">409</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">DELETE</span>
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-slate-200">/users/{id}</td>
+                            <td class="px-5 py-3.5 text-slate-300">Belirtilen kullanıcıyı siler; başarıda boş gövde döner.</td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs">
+                                <span class="inline-flex px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 mr-1">204</span>
+                                <span class="inline-flex px-2 py-0.5 rounded bg-slate-700 text-slate-300">404</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">GET</span>
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-slate-200">/users/email?email=...</td>
+                            <td class="px-5 py-3.5 text-slate-300">Email adresine göre tam eşleşen kullanıcıyı arar.</td>
+                            <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs">
+                                <span class="inline-flex px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 mr-1">200</span>
+                                <span class="inline-flex px-2 py-0.5 rounded bg-slate-700 text-slate-300">404</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Örnek cURL ve ProblemDetail Kod Blokları -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="surface-card rounded-2xl overflow-hidden flex flex-col">
+                <div class="flex items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+                    <span class="text-xs font-mono text-slate-300">Örnek İstek · cURL (POST /users)</span>
+                    <button type="button" data-copy-target="curlExample"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <span data-copy-label>Kopyala</span>
+                    </button>
+                </div>
+                <pre class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto code-scroll leading-relaxed flex-1"><code id="curlExample">curl -i -X POST http://localhost:8080/users \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Ada Yılmaz",
+    "email": "ada@example.com"
+  }'</code></pre>
+            </div>
+
+            <div class="surface-card rounded-2xl overflow-hidden flex flex-col">
+                <div class="flex items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+                    <span class="text-xs font-mono text-slate-300">Örnek Hata · ProblemDetail (409 Conflict)</span>
+                    <button type="button" data-copy-target="problemDetailExample"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <span data-copy-label>Kopyala</span>
+                    </button>
+                </div>
+                <pre class="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto code-scroll leading-relaxed flex-1"><code id="problemDetailExample">{
+  "type": "about:blank",
+  "title": "Conflict",
+  "status": 409,
+  "detail": "Bu email adresi zaten kullanılıyor: ada@example.com",
+  "instance": "/users"
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temel Kavramlar -->
+    <section aria-label="Temel mimari kavramlar">
+        <div class="mb-6">
+            <span class="text-xs font-mono uppercase tracking-wider text-cyan-300">Kavram Sözlüğü</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mt-1">Projede Uygulanan Temel İlkeler</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-3xl">
+                Kurumsal Spring Boot projelerinde her gün karşınıza çıkan altı temel tasarım ilkesinin bu projedeki somut karşılıkları.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <article class="surface-card surface-card-interactive rounded-xl p-5">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="p-2 rounded-lg bg-indigo-500/15 text-indigo-300">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2v6"/>
+                            <path d="M12 16v6"/>
+                            <path d="M4.93 4.93l4.24 4.24"/>
+                            <path d="M14.83 14.83l4.24 4.24"/>
+                            <circle cx="12" cy="12" r="4"/>
+                        </svg>
+                    </span>
+                    <h3 class="text-base font-semibold text-slate-100">Dependency Injection</h3>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Tüm bağımlılıklar alan enjeksiyonu yerine kurucu metot (constructor injection) ile verilir.
+                    Böylece sınıflar değişmez (<code class="code-chip">final</code>) alanlarla çalışır ve
+                    birim testlerde Mockito ile kolayca taklit edilebilir.
+                </p>
+            </article>
+
+            <article class="surface-card surface-card-interactive rounded-xl p-5">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="p-2 rounded-lg bg-cyan-500/15 text-cyan-300">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </span>
+                    <h3 class="text-base font-semibold text-slate-100">Generics</h3>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    <code class="code-chip">BaseEntity&lt;ID&gt;</code>, <code class="code-chip">BaseRepository&lt;T, ID&gt;</code>
+                    ve <code class="code-chip">BaseServiceImpl&lt;T, ID, R&gt;</code> yapıları tip güvenliğini koruyarak
+                    ortak CRUD kodunun tekrarını önler. Yeni bir varlık eklendiğinde yalnızca özgü kurallar yazılır.
+                </p>
+            </article>
+
+            <article class="surface-card surface-card-interactive rounded-xl p-5">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="p-2 rounded-lg bg-emerald-500/15 text-emerald-300">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </span>
+                    <h3 class="text-base font-semibold text-slate-100 font-mono">@Transactional</h3>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Yazma işlemleri işlem bütünlüğü içinde yürütülür; çalışma zamanı hatasında değişiklikler otomatik geri alınır.
+                    Okuma metotları <code class="code-chip">readOnly = true</code> ile işaretlenerek Hibernate kirli izleme maliyeti azaltılır.
+                </p>
+            </article>
+
+            <article class="surface-card surface-card-interactive rounded-xl p-5">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="p-2 rounded-lg bg-amber-500/15 text-amber-300">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </span>
+                    <h3 class="text-base font-semibold text-slate-100">DTO</h3>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    İsteklerde <code class="code-chip">UserRequest</code>, yanıtlarda <code class="code-chip">UserResponse</code>
+                    kullanılarak veritabanı varlığı dış dünyadan izole edilir. İstemcinin <code class="code-chip">id</code> gibi
+                    alanları enjekte edip mevcut kayıtların üzerine yazması (mass assignment) engellenir.
+                </p>
+            </article>
+
+            <article class="surface-card surface-card-interactive rounded-xl p-5">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="p-2 rounded-lg bg-violet-500/15 text-violet-300">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                    </span>
+                    <h3 class="text-base font-semibold text-slate-100">Post/Redirect/Get</h3>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Kaydetme, güncelleme ve silme POST istekleri doğrudan HTML döndürmek yerine
+                    <code class="code-chip">RedirectAttributes</code> ile flash mesaj bırakıp GET sayfasına yönlendirir.
+                    Tarayıcı yenilense bile formun ikinci kez gönderilmesi önlenir.
+                </p>
+            </article>
+
+            <article class="surface-card surface-card-interactive rounded-xl p-5">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="p-2 rounded-lg bg-rose-500/15 text-rose-300">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </span>
+                    <h3 class="text-base font-semibold text-slate-100">Bean Validation</h3>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    <code class="code-chip">@Valid</code> ile korunan REST uç noktaları, <code class="code-chip">UserRequest</code>
+                    üzerindeki <code class="code-chip">@NotBlank</code>, <code class="code-chip">@Email</code> ve
+                    <code class="code-chip">@Size</code> kurallarını Controller girişinde denetler ve alan bazlı 400 hataları üretir.
+                </p>
+            </article>
+        </div>
+    </section>
 </div>
-
+</html>

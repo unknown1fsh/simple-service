@@ -1,11 +1,15 @@
 package com.example.simple_service.controller;
 
+import com.example.simple_service.dto.UserRequest;
+import com.example.simple_service.dto.UserResponse;
 import com.example.simple_service.entity.User;
 import com.example.simple_service.service.UserService;
-import org.springframework.http.HttpStatus;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,37 +20,31 @@ import java.util.Optional;
 // REST API standartları: HTTP metodları (GET, POST, PUT, DELETE) ve durum kodları (200, 201, 404, 204) kullanılır.
 // Dependency Injection: Constructor injection ile UserService enjekte edilir (best practice).
 // Layered Architecture: Controller katmanı Service katmanına erişir, Repository'ye doğrudan erişmez.
-// HTTP Status Codes: 200 OK (başarılı), 201 CREATED (yeni kaynak), 404 NOT FOUND (bulunamadı), 204 NO CONTENT (silindi).
+// DTO (Data Transfer Object): İstek ve yanıtlar entity yerine UserRequest / UserResponse ile taşınır.
+// Hata yönetimi: Exception'lar ApiExceptionHandler tarafından RFC 7807 "Problem Details" formatına çevrilir.
 // @CrossOrigin anotasyonu ile CORS (Cross-Origin Resource Sharing) ayarları yapılır.
 
 /**
  * User REST Controller
- * 
+ *
  * Bu sınıf, User entity'si için REST API endpoint'lerini tanımlar.
  * Layered Architecture'da Controller katmanında yer alır.
- * 
+ *
  * REST API Standartları:
- * - POST /users - Yeni kullanıcı oluşturma (CREATE)
- * - GET /users - Tüm kullanıcıları listeleme (READ - list)
- * - GET /users/{id} - ID'ye göre kullanıcı getirme (READ - single)
- * - PUT /users/{id} - Kullanıcı güncelleme (UPDATE)
- * - DELETE /users/{id} - Kullanıcı silme (DELETE)
- * - GET /users/email?email=... - Email'e göre kullanıcı bulma (READ - query)
- * 
- * @RestController: Bu sınıfın bir REST controller olduğunu belirtir
- * - @Controller + @ResponseBody kombinasyonudur
- * - Tüm metodlar otomatik olarak JSON/XML formatında response döner
- * 
- * @RequestMapping: Base URL path tanımlar
- * - Tüm endpoint'ler "/users" ile başlar
- * 
- * @CrossOrigin: CORS (Cross-Origin Resource Sharing) ayarları
- * - Frontend uygulamalarının (örn: React, Angular) bu API'ye erişmesine izin verir
- * - Production'da daha spesifik origin'ler belirtilmelidir
- * 
- * Dependency Injection:
- * - Constructor injection ile UserService enjekte edilir (best practice)
- * - Service katmanı üzerinden iş mantığına erişilir (Repository'ye doğrudan erişilmez)
+ * - POST   /users                 - Yeni kullanıcı oluşturma (CREATE)        → 201 / 400 / 409
+ * - GET    /users                 - Tüm kullanıcıları listeleme (READ - list) → 200
+ * - GET    /users/{id}            - ID'ye göre kullanıcı getirme              → 200 / 404
+ * - PUT    /users/{id}            - Kullanıcı güncelleme (UPDATE)             → 200 / 400 / 404 / 409
+ * - DELETE /users/{id}            - Kullanıcı silme (DELETE)                  → 204 / 404
+ * - GET    /users/email?email=... - Email'e göre kullanıcı bulma              → 200 / 404
+ *
+ * Controller'ın görevi sadece HTTP ile service katmanı arasında köprü olmaktır:
+ * - İsteği DTO'ya bağlar ve @Valid ile format doğrulaması yapar
+ * - İş mantığını service'e devreder (validasyon kuralları, email benzersizliği vb.)
+ * - Sonucu uygun HTTP durum koduyla döndürür
+ *
+ * @CrossOrigin: Frontend uygulamalarının (örn: React, Angular) bu API'ye erişmesine izin verir.
+ * Production'da origin'ler konfigürasyondan okunmalıdır.
  */
 @RestController
 @RequestMapping("/users")
@@ -61,7 +59,7 @@ public class UserController {
 
     /**
      * Constructor - Dependency Injection
-     * 
+     *
      * @param userService User iş mantığı için service
      */
     public UserController(UserService userService) {
@@ -70,124 +68,88 @@ public class UserController {
 
     /**
      * Yeni bir kullanıcı oluşturur (CREATE)
-     * 
-     * HTTP Method: POST
-     * Endpoint: /users
-     * Request Body: User JSON objesi
-     * 
-     * @param user Request body'den gelen kullanıcı bilgileri
-     * @return ResponseEntity<User> - 201 CREATED durum kodu ile kaydedilen kullanıcı
+     *
+     * Başarılı yanıtta "Location" header'ı yeni kaynağın adresini içerir (REST best practice).
+     *
+     * @param request Doğrulanmış kullanıcı bilgileri
+     * @return 201 CREATED ve kaydedilen kullanıcı
      */
     @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        // Service katmanı üzerinden kullanıcıyı kaydet
-        // BaseService'deki save() metodu kullanılır
-        User savedUser = userService.save(user);
-        // 201 CREATED: Yeni kaynak başarıyla oluşturuldu
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
+    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserRequest request) {
+        User savedUser = userService.save(request.toEntity());
+
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(savedUser.getId())
+                .toUri();
+
+        return ResponseEntity.created(location).body(UserResponse.from(savedUser));
     }
 
     /**
      * Tüm kullanıcıları listeler (READ - list)
-     * 
-     * HTTP Method: GET
-     * Endpoint: /users
-     * 
-     * @return ResponseEntity<List<User>> - 200 OK durum kodu ile kullanıcı listesi
+     *
+     * @return 200 OK ve kullanıcı listesi
      */
     @GetMapping
-    public ResponseEntity<List<User>> getAllUsers() {
-        // Service katmanı üzerinden tüm kullanıcıları getir
-        // BaseService'deki findAll() metodu kullanılır
-        List<User> users = userService.findAll();
-        // 200 OK: İstek başarılı
+    public ResponseEntity<List<UserResponse>> getAllUsers() {
+        List<UserResponse> users = userService.findAll().stream()
+                .map(UserResponse::from)
+                .toList();
         return ResponseEntity.ok(users);
     }
 
     /**
      * ID'ye göre kullanıcı getirir (READ - single)
-     * 
-     * HTTP Method: GET
-     * Endpoint: /users/{id}
-     * 
-     * @param id Path variable - Aranacak kullanıcının ID'si
-     * @return ResponseEntity<User> - 200 OK (bulundu) veya 404 NOT FOUND (bulunamadı)
+     *
+     * ResponseEntity.of(Optional): Optional doluysa 200 OK, boşsa 404 NOT FOUND döner.
+     *
+     * @param id Aranacak kullanıcının ID'si
+     * @return 200 OK veya 404 NOT FOUND
      */
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
-        // Service katmanı üzerinden ID'ye göre kullanıcıyı getir
-        // BaseService'deki findById() metodu kullanılır
-        User user = userService.findById(id);
-        
-        // Optional pattern kullanarak null kontrolü yap
-        Optional<User> userOptional = Optional.ofNullable(user);
-        return userOptional
-                .map(ResponseEntity::ok) // Kullanıcı varsa 200 OK
-                .orElseGet(() -> ResponseEntity.notFound().build()); // Yoksa 404 NOT FOUND
+    public ResponseEntity<UserResponse> getUserById(@PathVariable Long id) {
+        return ResponseEntity.of(userService.findByIdOptional(id).map(UserResponse::from));
     }
 
     /**
      * Kullanıcıyı günceller (UPDATE)
-     * 
-     * HTTP Method: PUT
-     * Endpoint: /users/{id}
-     * Request Body: User JSON objesi (güncellenecek veriler)
-     * 
-     * @param id Path variable - Güncellenecek kullanıcının ID'si
-     * @param user Request body'den gelen güncellenecek kullanıcı bilgileri
-     * @return ResponseEntity<User> - 200 OK (güncellendi) veya 404 NOT FOUND (bulunamadı)
+     *
+     * @param id      Güncellenecek kullanıcının ID'si
+     * @param request Doğrulanmış yeni kullanıcı bilgileri
+     * @return 200 OK (güncellendi) veya 404 NOT FOUND (bulunamadı)
      */
     @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User user) {
-        // Service katmanı üzerinden kullanıcıyı güncelle
-        // BaseService'deki update() metodu kullanılır
-        User updatedUser = userService.update(id, user);
-        
-        // Optional pattern kullanarak null kontrolü yap
-        Optional<User> userOptional = Optional.ofNullable(updatedUser);
-        return userOptional
-                .map(ResponseEntity::ok) // Güncellendi ise 200 OK
-                .orElseGet(() -> ResponseEntity.notFound().build()); // Bulunamadı ise 404 NOT FOUND
+    public ResponseEntity<UserResponse> updateUser(@PathVariable Long id,
+                                                   @Valid @RequestBody UserRequest request) {
+        User updatedUser = userService.update(id, request.toEntity());
+        return ResponseEntity.of(Optional.ofNullable(updatedUser).map(UserResponse::from));
     }
 
     /**
      * Kullanıcıyı siler (DELETE)
-     * 
-     * HTTP Method: DELETE
-     * Endpoint: /users/{id}
-     * 
-     * @param id Path variable - Silinecek kullanıcının ID'si
-     * @return ResponseEntity<Void> - 204 NO CONTENT (silindi) veya 404 NOT FOUND (bulunamadı)
+     *
+     * @param id Silinecek kullanıcının ID'si
+     * @return 204 NO CONTENT (silindi) veya 404 NOT FOUND (bulunamadı)
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
-        // Service katmanı üzerinden kullanıcıyı sil
-        // BaseService'deki delete() metodu kullanılır
-        boolean deleted = userService.delete(id);
-        
-        if (deleted) {
-            // 204 NO CONTENT: İşlem başarılı ama response body yok
+        if (userService.delete(id)) {
             return ResponseEntity.noContent().build();
         }
-        // 404 NOT FOUND: Kullanıcı bulunamadı
         return ResponseEntity.notFound().build();
     }
 
     /**
      * Email adresine göre kullanıcı bulur (READ - query)
-     * 
-     * HTTP Method: GET
-     * Endpoint: /users/email?email=...
-     * 
-     * @param email Request parameter - Aranacak email adresi
-     * @return ResponseEntity<Optional<User>> - 200 OK ile kullanıcı (varsa) veya boş Optional
+     *
+     * Not: Optional nesnesi doğrudan JSON'a çevrilmez; bulunamazsa 404 döndürülür.
+     *
+     * @param email Aranacak email adresi
+     * @return 200 OK veya 404 NOT FOUND
      */
     @GetMapping("/email")
-    public ResponseEntity<Optional<User>> getUserByEmail(@RequestParam String email) {
-        // Service katmanı üzerinden email'e göre kullanıcıyı getir
-        // UserService'e özel getUserByEmail() metodu kullanılır
-        Optional<User> user = userService.getUserByEmail(email);
-        // 200 OK: İstek başarılı (kullanıcı bulunmuş olabilir veya bulunmamış olabilir)
-        return ResponseEntity.ok(user);
+    public ResponseEntity<UserResponse> getUserByEmail(@RequestParam String email) {
+        return ResponseEntity.of(userService.getUserByEmail(email).map(UserResponse::from));
     }
 }

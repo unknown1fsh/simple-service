@@ -1,10 +1,13 @@
 package com.example.simple_service.entity.base;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.Hibernate;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 //TODO: BaseEntity - Generic Base Entity Sınıfı
 // Bu sınıf, tüm entity sınıflarının ortak özelliklerini içeren generic bir base sınıftır.
@@ -34,8 +37,16 @@ import java.time.LocalDateTime;
  * public class User extends BaseEntity<Long> {
  *     // User'a özel alanlar
  * }
+ *
+ * Neden Lombok @Data kullanılmıyor?
+ * - @Data, tüm alanlar üzerinden equals/hashCode üretir. JPA entity'lerinde id ve
+ *   tarih alanları kayıt sırasında değiştiği için hashCode değişir ve entity,
+ *   HashSet/HashMap içinde "kaybolur".
+ * - Bu yüzden sadece @Getter/@Setter kullanılır; equals/hashCode aşağıda
+ *   JPA'ya uygun şekilde (kimlik/ID bazlı) elle yazılmıştır.
  */
-@Data
+@Getter
+@Setter
 @MappedSuperclass // Bu sınıfın kendisi bir entity değil, diğer entity'ler için base sınıf olduğunu belirtir
 public abstract class BaseEntity<ID extends Serializable> {
 
@@ -116,6 +127,37 @@ public abstract class BaseEntity<ID extends Serializable> {
         if (createdAt == null) {
             createdAt = LocalDateTime.now();
         }
+    }
+
+    /**
+     * JPA uyumlu eşitlik kontrolü
+     *
+     * - Aynı sınıftan ve ID'si dolu iki entity, ID'leri eşitse eşittir.
+     * - Henüz kaydedilmemiş (ID'si null) entity sadece kendisine eşittir.
+     */
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        // Hibernate proxy'leri (ör. getReferenceById) alt sınıf olduğu için gerçek
+        // entity sınıfı proxy'yi yüklemeden çözülür; ID'ye getter ile erişilir.
+        if (!(other instanceof BaseEntity<?> that)
+                || Hibernate.getClassLazy(this) != Hibernate.getClassLazy(that)) {
+            return false;
+        }
+        return getId() != null && Objects.equals(getId(), that.getId());
+    }
+
+    /**
+     * Sınıf bazlı sabit hashCode
+     *
+     * ID kayıt sırasında null'dan bir değere geçtiği için hashCode'a dahil edilmez.
+     * Böylece entity kaydedildikten sonra da aynı hash kovasında kalır.
+     */
+    @Override
+    public int hashCode() {
+        return Hibernate.getClassLazy(this).hashCode();
     }
 }
 

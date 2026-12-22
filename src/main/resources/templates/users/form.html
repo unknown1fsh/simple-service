@@ -1,75 +1,173 @@
 <!DOCTYPE html>
 <html lang="tr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout}">
 <div th:fragment="content">
+    <!-- Üst Yol İzleyici ve Başlık -->
     <div class="mb-6">
-        <h1 class="text-4xl font-bold mb-2">
-            <span th:if="${user != null and user.id != null}">✏️ Kullanıcı Düzenle</span>
-            <span th:if="${user == null or user.id == null}">➕ Yeni Kullanıcı Ekle</span>
-        </h1>
-        <p class="text-gray-300">Kullanıcı bilgilerini girin veya güncelleyin</p>
-    </div>
+        <nav aria-label="Sayfa konumu" class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+            <a th:href="@{/}" href="/" class="hover:text-indigo-300 transition-colors">Ana Sayfa</a>
+            <span aria-hidden="true">/</span>
+            <a th:href="@{/users/view}" href="/users/view" class="hover:text-indigo-300 transition-colors">Kullanıcılar</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-slate-200" th:text="${user != null and user.id != null ? 'Kullanıcı Düzenle' : 'Yeni Kullanıcı'}">Yeni Kullanıcı</span>
+        </nav>
 
-    <!-- Form Card -->
-    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-xl border border-white/20 max-w-2xl mx-auto">
-        <form th:action="${user != null and user.id != null ? '/users/update/' + user.id : '/users/save'}" 
-              method="post">
-            
-            <!-- ID Field (hidden for new users, visible for edit) -->
-            <div th:if="${user != null and user.id != null}" class="mb-6">
-                <label class="block text-sm font-medium mb-2">Kullanıcı ID</label>
-                <input type="hidden" name="id" th:value="${user.id}">
-                <input type="text" th:value="${user.id}" readonly 
-                       class="w-full rounded-lg bg-gray-800/60 border border-gray-600 p-3 text-gray-400 cursor-not-allowed">
-            </div>
-
-            <!-- Name Field -->
-            <div class="mb-6">
-                <label for="name" class="block text-sm font-medium mb-2">
-                    İsim <span class="text-red-400">*</span>
-                </label>
-                <input type="text" 
-                       id="name" 
-                       name="name"
-                       th:value="${user != null ? user.name : ''}"
-                       required 
-                       placeholder="Kullanıcı adını girin"
-                       class="w-full rounded-lg bg-gray-800/40 border border-gray-600 p-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all">
-            </div>
-
-            <!-- Email Field -->
-            <div class="mb-6">
-                <label for="email" class="block text-sm font-medium mb-2">
-                    Email <span class="text-red-400">*</span>
-                </label>
-                <input type="email" 
-                       id="email" 
-                       name="email"
-                       th:value="${user != null ? user.email : ''}"
-                       required 
-                       placeholder="ornek@email.com"
-                       class="w-full rounded-lg bg-gray-800/40 border border-gray-600 p-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all">
-            </div>
-
-            <!-- Form Actions -->
-            <div class="flex gap-4">
-                <button type="submit" 
-                        class="flex-1 px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg font-semibold transition-colors shadow-lg">
-                    <span th:if="${user != null and user.id != null}">💾 Güncelle</span>
-                    <span th:if="${user == null or user.id == null}">✨ Kaydet</span>
-                </button>
-                <a href="/users/view" 
-                   class="px-6 py-3 bg-gray-600 hover:bg-gray-700 rounded-lg font-semibold transition-colors">
-                    ❌ İptal
-                </a>
-            </div>
-        </form>
-    </div>
-
-    <!-- Help Text -->
-    <div class="mt-6 bg-blue-500/20 backdrop-blur-sm rounded-xl p-4 max-w-2xl mx-auto border border-blue-400/30">
-        <p class="text-sm text-gray-200">
-            <strong>💡 İpucu:</strong> Email adresi benzersiz olmalıdır. Aynı email ile birden fazla kullanıcı kaydedilemez.
+        <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-50 tracking-tight">
+                <span th:if="${user != null and user.id != null}">Kullanıcı Düzenle</span>
+                <span th:if="${user == null or user.id == null}">Yeni Kullanıcı Ekle</span>
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md font-mono text-xs bg-indigo-500/15 border border-indigo-400/30 text-indigo-300"
+                  th:text="${user != null and user.id != null ? 'POST /users/update/' + user.id : 'POST /users/save'}">
+                POST /users/save
+            </span>
+        </div>
+        <p class="text-sm text-slate-400 mt-1">
+            Form verisi doğrudan <code class="code-chip">UserRequest</code> DTO'suna bağlanır ve <code class="code-chip">UserServiceImpl</code> üzerinden doğrulanır.
         </p>
     </div>
-</div>
 
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Form Kartı -->
+        <section aria-label="Kullanıcı bilgi formu" class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8">
+            <form th:action="${user != null and user.id != null} ? @{/users/update/{id}(id=${user.id})} : @{/users/save}"
+                  method="post"
+                  class="space-y-6">
+
+                <!-- Düzenleme modunda salt okunur kimlik ve zaman damgaları (gizli id alanı kullanılmaz) -->
+                <div th:if="${user != null and user.id != null}"
+                     class="rounded-xl bg-slate-900/80 border border-slate-800 p-4 space-y-4">
+                    <div>
+                        <label for="userId" class="block text-xs font-medium text-slate-400 mb-1.5">Kullanıcı ID (Salt Okunur)</label>
+                        <input type="text" id="userId" th:value="${user.id}" readonly
+                               class="w-full rounded-lg bg-slate-950/80 border border-slate-800 px-3.5 py-2 text-sm font-mono text-slate-400 cursor-not-allowed">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-800/80">
+                        <div>
+                            <span class="block text-xs text-slate-400">Oluşturulma Tarihi</span>
+                            <span class="block mt-0.5 text-xs font-mono text-slate-200 tabular-nums"
+                                  th:text="${user.createdAt != null ? #temporals.format(user.createdAt, 'dd.MM.yyyy HH:mm') : '—'}">—</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400">Son Güncelleme</span>
+                            <span class="block mt-0.5 text-xs font-mono text-slate-200 tabular-nums"
+                                  th:text="${user.updatedAt != null ? #temporals.format(user.updatedAt, 'dd.MM.yyyy HH:mm') : '—'}">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İsim Alanı -->
+                <div>
+                    <label for="name" class="block text-sm font-medium text-slate-200 mb-1.5">
+                        İsim <span class="text-rose-400" aria-hidden="true">*</span>
+                    </label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           th:value="${user != null ? user.name : ''}"
+                           required
+                           maxlength="100"
+                           autocomplete="name"
+                           placeholder="Örn. Ada Yılmaz"
+                           class="w-full rounded-xl bg-slate-900/90 border border-slate-700/90 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 hover:border-slate-600 focus:border-indigo-400 transition-colors">
+                    <p class="mt-1.5 text-xs text-slate-400">
+                        Zorunlu alan, en fazla 100 karakter. Başındaki ve sonundaki boşluklar kayıt sırasında temizlenir.
+                    </p>
+                </div>
+
+                <!-- Email Alanı -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-200 mb-1.5">
+                        Email <span class="text-rose-400" aria-hidden="true">*</span>
+                    </label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           th:value="${user != null ? user.email : ''}"
+                           required
+                           maxlength="150"
+                           autocomplete="email"
+                           placeholder="ornek@email.com"
+                           class="w-full rounded-xl bg-slate-900/90 border border-slate-700/90 px-4 py-3 text-sm font-mono text-slate-100 placeholder:text-slate-500 hover:border-slate-600 focus:border-indigo-400 transition-colors">
+                    <p class="mt-1.5 text-xs text-slate-400">
+                        Benzersiz ve geçerli bir email adresi olmalıdır (en fazla 150 karakter).
+                    </p>
+                </div>
+
+                <!-- Form Düğmeleri -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                    <button type="submit"
+                            class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-glow-indigo transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <polyline points="17 21 17 13 7 13 7 21"/>
+                            <polyline points="7 3 7 8 15 8"/>
+                        </svg>
+                        <span th:if="${user != null and user.id != null}">Değişiklikleri Güncelle</span>
+                        <span th:if="${user == null or user.id == null}">Kullanıcıyı Kaydet</span>
+                    </button>
+                    <a th:href="@{/users/view}" href="/users/view"
+                       class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-slate-200 text-sm font-medium transition-colors">
+                        <span>İptal</span>
+                    </a>
+                </div>
+            </form>
+        </section>
+
+        <!-- Eğitim Paneli: Bu sayfada neler oluyor? -->
+        <aside aria-labelledby="egitim-form-baslik" class="lg:col-span-5 surface-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-start gap-3 pb-3 border-b border-slate-800">
+                <span class="p-2 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                </span>
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-cyan-300">Eğitim Paneli</span>
+                    <h2 id="egitim-form-baslik" class="text-lg font-bold text-slate-50">Bu sayfada neler oluyor?</h2>
+                </div>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+                <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4">
+                    <h3 class="font-mono text-xs font-semibold text-indigo-300 mb-1">1. UserRequest DTO &amp; Mass Assignment Koruması</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Form verisi <code class="code-chip">User</code> entity'sine değil, yalnızca
+                        <code class="code-chip">name</code> ve <code class="code-chip">email</code> alanlarını kabul eden
+                        <code class="code-chip">UserRequest</code> record'una bağlanır. Formda gizli <code class="code-chip">id</code>
+                        alanı yoktur; dışarıdan <code class="code-chip">id</code> gönderilse bile yoksayılır.
+                    </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4">
+                    <h3 class="font-mono text-xs font-semibold text-cyan-300 mb-1">2. İş Kuralları UserServiceImpl İçindedir</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Boş alan, karakter uzunluğu (100 / 150) ve regex email doğrulaması Controller'da tekrarlanmaz;
+                        tek doğruluk kaynağı olarak <code class="code-chip">UserServiceImpl.validateUser()</code> içinde çalışır.
+                    </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4">
+                    <h3 class="font-mono text-xs font-semibold text-emerald-300 mb-1">3. Çift Katmanlı Email Benzersizliği</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Önce Service katmanı <code class="code-chip">findByEmail()</code> ile çakışma denetimi yapar
+                        (<code class="code-chip">EmailAlreadyInUseException</code>). Eşzamanlı isteklerde
+                        veritabanındaki <code class="code-chip">uk_app_user_email</code> tekil kısıtı
+                        (<code class="code-chip">DataIntegrityViolationException</code>) ikinci koruma olarak devreye girer.
+                    </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4">
+                    <h3 class="font-mono text-xs font-semibold text-amber-300 mb-1">4. Hata Anında Flash Attribute ile Geri Dolum</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Doğrulama hatası oluşursa <code class="code-chip">UserViewController.backToForm()</code> hata mesajını
+                        ve girdiğiniz değerleri <code class="code-chip">RedirectAttributes</code> ile saklayıp forma yönlendirir
+                        (PRG deseni); yazdığınız veriler kaybolmaz.
+                    </p>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+</html>

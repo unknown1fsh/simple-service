@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Simple Service - Spring Boot Katmanlı Mimari Eğitim Platformu">
+  <defs>
+    <radialGradient id="glowA" cx="25%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="90%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#c7d2fe"/>
+      <stop offset="100%" stop-color="#67e8f9"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="400" rx="24" fill="#090d16"/>
+  <rect width="1280" height="400" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glowA)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glowB)"/>
+  <rect x="0.5" y="0.5" width="1279" height="399" rx="24" fill="none" stroke="#94a3b8" stroke-opacity="0.18"/>
+
+  <!-- Logo -->
+  <g transform="translate(80 92)">
+    <rect width="64" height="64" rx="16" fill="#6366f1" fill-opacity="0.18" stroke="#818cf8" stroke-opacity="0.5"/>
+    <g transform="translate(14 14)" fill="none" stroke="#a5b4fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 3L3 10.5l15 7.5 15-7.5L18 3z"/>
+      <path d="M3 18l15 7.5L33 18"/>
+      <path d="M3 25.5L18 33l15-7.5"/>
+    </g>
+  </g>
+  <text x="164" y="118" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#a5b4fc" letter-spacing="2">SPRING BOOT · KATMANLI MİMARİ</text>
+  <text x="164" y="150" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8">Eğitim Platformu</text>
+
+  <text x="80" y="236" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="url(#title)" letter-spacing="-2">Simple Service</text>
+  <text x="80" y="286" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#cbd5e1">Katmanlı mimariyi çalışan kodla, adım adım öğrenin.</text>
+
+  <!-- Teknoloji rozetleri -->
+  <g font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="17" font-weight="600">
+    <g transform="translate(80 320)">
+      <rect width="150" height="38" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="75" y="25" text-anchor="middle" fill="#6ee7b7">Java 17</text>
+    </g>
+    <g transform="translate(246 320)">
+      <rect width="200" height="38" rx="10" fill="#6366f1" fill-opacity="0.16" stroke="#818cf8" stroke-opacity="0.5"/>
+      <text x="100" y="25" text-anchor="middle" fill="#c7d2fe">Spring Boot 3.5</text>
+    </g>
+    <g transform="translate(462 320)">
+      <rect width="150" height="38" rx="10" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-opacity="0.45"/>
+      <text x="75" y="25" text-anchor="middle" fill="#a5f3fc">Thymeleaf</text>
+    </g>
+    <g transform="translate(628 320)">
+      <rect width="280" height="38" rx="10" fill="#f59e0b" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.45"/>
+      <text x="140" y="25" text-anchor="middle" fill="#fde68a">H2 · MySQL · PostgreSQL</text>
+    </g>
+  </g>
+
+  <!-- Sağ taraf: katman diyagramı -->
+  <g font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="16" font-weight="600" transform="translate(960 70)">
+    <g>
+      <rect width="240" height="46" rx="12" fill="#0f1624" stroke="#818cf8" stroke-opacity="0.55"/>
+      <text x="120" y="29" text-anchor="middle" fill="#c7d2fe">Controller</text>
+    </g>
+    <path d="M120 50v18" stroke="#64748b" stroke-width="2"/>
+    <path d="M114 62l6 8 6-8" fill="none" stroke="#64748b" stroke-width="2"/>
+    <g transform="translate(0 74)">
+      <rect width="240" height="46" rx="12" fill="#0f1624" stroke="#22d3ee" stroke-opacity="0.55"/>
+      <text x="120" y="29" text-anchor="middle" fill="#a5f3fc">Service</text>
+    </g>
+    <path d="M120 124v18" stroke="#64748b" stroke-width="2"/>
+    <path d="M114 136l6 8 6-8" fill="none" stroke="#64748b" stroke-width="2"/>
+    <g transform="translate(0 148)">
+      <rect width="240" height="46" rx="12" fill="#0f1624" stroke="#34d399" stroke-opacity="0.55"/>
+      <text x="120" y="29" text-anchor="middle" fill="#6ee7b7">Repository</text>
+    </g>
+    <path d="M120 198v18" stroke="#64748b" stroke-width="2"/>
+    <path d="M114 210l6 8 6-8" fill="none" stroke="#64748b" stroke-width="2"/>
+    <g transform="translate(0 222)">
+      <rect width="240" height="46" rx="12" fill="#0f1624" stroke="#fbbf24" stroke-opacity="0.55"/>
+      <text x="120" y="29" text-anchor="middle" fill="#fde68a">Veritabanı</text>
+    </g>
+  </g>
+</svg>
